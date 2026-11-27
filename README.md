@@ -85,8 +85,9 @@ dotnet run --project src/GradedEnglish.Distill -- --teacher-url http://127.0.0.1
 python3 training/report.py measure/original-ddc measure/trained-ddc
 ```
 
-`training/gguf.sh` converts the trained weights to a Q4_0 GGUF, the same quantization as the GGUF of the original model,
-with `convert_hf_to_gguf.py` of llama.cpp.
+`training/gguf.sh` converts Hugging Face weights to a Q4_0 GGUF with `convert_hf_to_gguf.py` of llama.cpp.
+Convert both the original and the trained weights with it, so that they are quantized in the same way
+(the ggml-org GGUF of the original model keeps other tensors in Q8_0).
 
 ## Requirements
 

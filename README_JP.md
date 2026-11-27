@@ -81,7 +81,8 @@ dotnet run --project src/GradedEnglish.Distill -- --teacher-url http://127.0.0.1
 python3 training/report.py measure/original-ddc measure/trained-ddc
 ```
 
-`training/gguf.sh` は、学習した重みを、元のモデルの GGUF と同じ Q4_0 の GGUF にする。llama.cpp の `convert_hf_to_gguf.py` を使う。
+`training/gguf.sh` は、Hugging Face の重みを Q4_0 の GGUF にする。llama.cpp の `convert_hf_to_gguf.py` を使う。
+元のモデルと学習したモデルの両方をこれで変換し、量子化の形をそろえる（ggml-org の元のモデルの GGUF は、ほかのテンソルを Q8_0 で持つ）。
 
 ## 必要なもの
 

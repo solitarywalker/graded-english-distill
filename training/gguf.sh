@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Converts Hugging Face weights to a Q4_0 GGUF for llama.cpp, the same quantization as the ggml-org GGUF of the original model,
-# so the trained model can be measured against it with llama-server.
+# Converts Hugging Face weights to a Q4_0 GGUF for llama.cpp, to measure them with llama-server.
+# Convert both the original and the trained weights with it, so that they are quantized in the same way
+# (the ggml-org GGUF of the original model keeps other tensors in Q8_0).
 # It uses convert_hf_to_gguf.py of llama.cpp at the commit of the llama-server it was checked with, and llama-quantize from PATH.
 # Usage: ./gguf.sh <weights (such as work/hf-stage1)> <output .gguf>
 set -euo pipefail
