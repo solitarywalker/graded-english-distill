@@ -73,6 +73,21 @@ cd training
 Training uses only the CEFR themes, and the two held-out sets show whether the model keeps to easy words on topics it has not seen,
 inside and outside those themes. However wide the training topics are, many topics fall outside them.
 
+## Measuring
+
+To measure a model, serve it as the teacher with `llama-server` and add `--measure`: the teacher gets no system prompt,
+its replies are made in one go without going back, and their words outside the range are only counted (`remainingWords`).
+Run it for the original and the trained model on both held-out sets, and compare them with `training/report.py`.
+
+```sh
+dotnet run --project src/GradedEnglish.Distill -- --teacher-url http://127.0.0.1:8090/ --learner-url http://127.0.0.1:8091/ \
+  --measure --topics prompts/topics-ddc.txt --output measure/trained-ddc
+python3 training/report.py measure/original-ddc measure/trained-ddc
+```
+
+`training/gguf.sh` converts the trained weights to a Q4_0 GGUF, the same quantization as the GGUF of the original model,
+with `convert_hf_to_gguf.py` of llama.cpp.
+
 ## Requirements
 
 - .NET 10 SDK

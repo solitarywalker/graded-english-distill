@@ -69,6 +69,20 @@ cd training
 学習には CEFR のテーマだけを使い、取っておいた2つの組で、見たことのない話題でも易しい語で話せるかを、テーマの中と外に分けて見る。
 どれだけ広く学習しても、こぼれる話題は多いためである。
 
+## 測り方
+
+モデルを測るときは、そのモデルを先生として `llama-server` で動かし、`--measure` を付ける。先生にはシステムプロンプトを渡さず、
+返答は戻さずに一度で作り、範囲外の語は数えるだけにする（`remainingWords`）。元のモデルと学習したモデルを、取っておいた2つの組で流し、
+`training/report.py` で比べる。
+
+```sh
+dotnet run --project src/GradedEnglish.Distill -- --teacher-url http://127.0.0.1:8090/ --learner-url http://127.0.0.1:8091/ \
+  --measure --topics prompts/topics-ddc.txt --output measure/trained-ddc
+python3 training/report.py measure/original-ddc measure/trained-ddc
+```
+
+`training/gguf.sh` は、学習した重みを、元のモデルの GGUF と同じ Q4_0 の GGUF にする。llama.cpp の `convert_hf_to_gguf.py` を使う。
+
 ## 必要なもの
 
 - .NET 10 SDK
