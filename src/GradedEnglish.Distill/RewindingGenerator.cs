@@ -8,8 +8,8 @@ public interface ICompletion
     Task<(string Text, bool Completed)> CompleteAsync(string prompt, int seed, Func<string, bool> stop, CancellationToken cancellationToken);
 }
 
-/// <summary>A reply, the words that made it go back, and the words outside the range that are still in it.</summary>
-public sealed record GeneratedReply(string Text, IReadOnlyList<string> RejectedWords, IReadOnlyList<string> RemainingWords);
+/// <summary>A reply, the words that made it go back, the words outside the range that are still in it, and how many times it was started.</summary>
+public sealed record GeneratedReply(string Text, IReadOnlyList<string> RejectedWords, IReadOnlyList<string> RemainingWords, int Attempts);
 
 /// <summary>
 /// Makes a reply while checking each word as it is written. When a word is outside the range, the reply goes back
@@ -17,12 +17,16 @@ public sealed record GeneratedReply(string Text, IReadOnlyList<string> RejectedW
 /// </summary>
 /// <remarks>
 /// Going back works per clause (the text after the last . , ? ! : ;). The first time a clause fails, the reply goes back to just before the word.
-/// The second time, it goes back to the start of the clause. The third time, the word is kept and the rest of the clause is not checked,
-/// so that a reply always ends. Those kept words are in RemainingWords, so conversations with them can be left out of training.
+/// The second time, it goes back to the start of the clause. The third time, the reply is thrown away and started again with another seed,
+/// because a fresh reply often says it another way. After MaxAttempts starts, the third failure keeps the word instead and the rest of the clause
+/// is not checked, so that a reply always ends. Those kept words are in RemainingWords, so the conversation can be cut before the reply for training.
 /// </remarks>
 public sealed class RewindingGenerator(ICompletion completion, WordChecker checker)
 {
     private static readonly char[] Breaks = ['.', ',', '?', '!', ':', ';'];
+
+    /// <summary>How many times a reply is started at most.</summary>
+    public const int MaxAttempts = 3;
 
     /// <param name="prompt">The conversation as a prompt, ending where the reply starts.</param>
     /// <param name="extraWords">Words allowed in this reply (the words the learner has said).</param>
@@ -39,6 +43,7 @@ public sealed class RewindingGenerator(ICompletion completion, WordChecker check
         var segmentRejections = 0;
         int? skippedAt = null;
         var checkedLength = -1;
+        var attempts = 1;
         while (true)
         {
             int? rejectedAt = null;
@@ -58,13 +63,20 @@ public sealed class RewindingGenerator(ICompletion completion, WordChecker check
             if (rejectedAt is not { } at)
             {
                 var final = reply.Trim();
-                return new GeneratedReply(final, rejected, [.. checker.Check(final, extraWords).Select(w => w.Word)]);
+                return new GeneratedReply(final, rejected, [.. checker.Check(final, extraWords).Select(w => w.Word)], attempts);
             }
 
             var word = WordAt(reply, at);
             rejected.Add(word);
             var start = Math.Max(Math.Max(committed.Length, ClauseStart(reply, at)), SkippedEnd(reply) ?? 0);
             (segmentStart, segmentRejections) = start == segmentStart ? (start, segmentRejections + 1) : (start, 1);
+            if (segmentRejections == 3 && attempts < MaxAttempts)
+            {
+                (committed, accepted, segmentStart, segmentRejections, skippedAt, checkedLength) = ("", "", -1, 0, null, -1);
+                attempts++;
+                continue;
+            }
+
             committed = reply[..start].TrimEnd();
             (accepted, skippedAt) = segmentRejections switch
             {

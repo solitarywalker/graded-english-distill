@@ -20,8 +20,10 @@ writes on from there (`RewindingGenerator`):
 
 1. The first time a clause (the text after the last `. , ? ! : ;`) fails, the reply goes back to just before the word.
 2. The second time, it goes back to the start of the clause.
-3. The third time, the word is kept and the rest of the clause is not checked, so that every reply ends.
-   The kept words are recorded in `remainingWords`, so conversations with them can be left out of training.
+3. The third time, the reply is thrown away and started again with another seed, because a fresh reply often says it another way.
+
+A reply is started at most 3 times. On the last start, the third failure keeps the word instead, and the rest of the clause is not checked,
+so that every reply ends. The kept words are recorded in `remainingWords`, and the conversation is cut before that reply for training.
 
 The words the learner has said are allowed in the teacher's replies, because rewording the learner's own words makes the conversation odd.
 
@@ -84,7 +86,7 @@ dotnet run --project src/GradedEnglish.Distill -- --teacher-url http://127.0.0.1
 | `--data` | `data` | Where `fetch-vocabulary.sh` put the vocabulary data. |
 
 Each `<seed>.json` holds the seed, the topic, the teacher's system prompt, and the messages. A teacher message also has
-`rejectedWords` (the words that made it go back), `remainingWords`, and `seconds`. A learner message has `kind`
+`rejectedWords` (the words that made it go back, over all starts), `remainingWords`, `seconds`, and `attempts` (how many times it was started). A learner message has `kind`
 (`topic`, `answer`, `dont-know`, `change`, or `own-topic`).
 
 ## Tests

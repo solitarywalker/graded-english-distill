@@ -19,8 +19,10 @@
 
 1. ある節（最後の `. , ? ! : ;` のあとの部分）で1回目にだめなら、その語の手前まで戻す。
 2. 2回目は、その節の頭まで戻す。
-3. 3回目は、その語を残し、節の残りを確かめない。どの返答も終わるようにするためである。
-   残した語は `remainingWords` に記録するので、それを含む会話を学習から外せる。
+3. 3回目は、返答を捨て、種を変えて最初から作り直す。作り直した返答は、別の言い方になることが多いためである。
+
+最初から作るのは3回までである。最後の回で3回目まで来たら、その語を残し、節の残りを確かめない。どの返答も終わるようにするためである。
+残した語は `remainingWords` に記録し、学習ではその返答の手前で会話を打ち切る。
 
 学習者が言った語は、先生の返答でも許す。学習者自身の言葉を言い換えさせると、会話が不自然になるためである。
 
@@ -81,7 +83,8 @@ dotnet run --project src/GradedEnglish.Distill -- --teacher-url http://127.0.0.1
 | `--data` | `data` | `fetch-vocabulary.sh` が語彙データを置いた場所。 |
 
 `<種>.json` には、種、話題、先生のシステムプロンプト、発言が入る。先生の発言には、`rejectedWords`（戻すもとになった語）、
-`remainingWords`、`seconds` も入る。学習者の発言には `kind`（`topic`・`answer`・`dont-know`・`change`・`own-topic`）が入る。
+`remainingWords`、`seconds`、`attempts`（最初から作った回数）も入る。`rejectedWords` はすべての回の分である。
+学習者の発言には `kind`（`topic`・`answer`・`dont-know`・`change`・`own-topic`）が入る。
 
 ## テスト
 

@@ -8,13 +8,15 @@ namespace GradedEnglish.Distill;
 /// <param name="RejectedWords">For the teacher, the words that made the reply go back.</param>
 /// <param name="RemainingWords">For the teacher, the words outside the range that are still in the reply.</param>
 /// <param name="Seconds">For the teacher, how long the reply took.</param>
+/// <param name="Attempts">For the teacher, how many times the reply was started (RewindingGenerator.MaxAttempts).</param>
 public sealed record ConversationMessage(
     string Role,
     string Content,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? Kind = null,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] IReadOnlyList<string>? RejectedWords = null,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] IReadOnlyList<string>? RemainingWords = null,
-    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] double? Seconds = null);
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] double? Seconds = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] int? Attempts = null);
 
 /// <summary>A made conversation.</summary>
 public sealed record Conversation(int Seed, string Topic, string TeacherPrompt, IReadOnlyList<ConversationMessage> Messages);
@@ -47,7 +49,8 @@ public sealed class ConversationMaker(LlamaServer teacher, RewindingGenerator ge
                 [new("system", teacherPrompt), .. messages.Select(m => new ChatMessage(m.Role, m.Content))], cancellationToken);
             var reply = await generator.GenerateAsync(prompt, learnerWords, random, cancellationToken);
             messages.Add(new ConversationMessage("assistant", reply.Text,
-                RejectedWords: reply.RejectedWords, RemainingWords: reply.RemainingWords, Seconds: watch.Elapsed.TotalSeconds));
+                RejectedWords: reply.RejectedWords, RemainingWords: reply.RemainingWords, Seconds: watch.Elapsed.TotalSeconds,
+                Attempts: reply.Attempts));
             onTurn?.Invoke(turn);
         }
 
