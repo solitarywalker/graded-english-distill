@@ -2,7 +2,7 @@ bin/
 obj/
 
 # Vocabulary data fetched by fetch-vocabulary.sh
-/data/
+/data
 *.part
 
 # Generated conversations
