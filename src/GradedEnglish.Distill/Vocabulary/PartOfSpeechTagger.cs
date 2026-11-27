@@ -50,12 +50,15 @@ public sealed class CatalystPartOfSpeechTagger : IPartOfSpeechTagger
         }
 
         return document.ToTokenList()
-            .Select(token => new TaggedToken(token.Begin, token.Length, ToPartOfSpeech(token.POS), token.Lemma))
+            .Select(token => new TaggedToken(token.Begin, token.Length, ToPartOfSpeech(token.POS, token.Value), token.Lemma))
             .ToList();
     }
 
-    private static PartOfSpeech ToPartOfSpeech(Catalyst.PartOfSpeech pos) => pos switch
+    // A word tagged "other" (X) that starts with a capital is taken as a proper noun: the tagger reads names at the start of
+    // a list item (* Ginkaku-ji: ...) as X
+    private static PartOfSpeech ToPartOfSpeech(Catalyst.PartOfSpeech pos, string value) => pos switch
     {
+        Catalyst.PartOfSpeech.X when value.Length > 0 && char.IsUpper(value[0]) => PartOfSpeech.ProperNoun,
         Catalyst.PartOfSpeech.NOUN => PartOfSpeech.Noun,
         Catalyst.PartOfSpeech.PROPN => PartOfSpeech.ProperNoun,
         Catalyst.PartOfSpeech.INTJ => PartOfSpeech.Interjection,

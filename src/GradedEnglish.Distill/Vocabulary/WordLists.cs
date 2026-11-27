@@ -117,6 +117,12 @@ public sealed class WordSet
     /// <summary>Words allowed whatever their part of speech, to fix wrong guesses by the tagger (temple read as an adjective).</summary>
     public const string AllowedWordsFile = "vocabulary/allowed_words.txt";
 
+    /// <summary>
+    /// Adjectives of countries and regions (Chinese, Kenyan, English). Many are in neither NGSL nor CEFR-J, and they are not nouns.
+    /// They are matched as written, starting with a capital, so that a different lowercase word (polish) is not allowed.
+    /// </summary>
+    public const string CountryAdjectivesFile = "generated/country_adjectives.txt";
+
     private readonly HashSet<string> _words;
 
     private WordSet(HashSet<string> words)
@@ -129,6 +135,9 @@ public sealed class WordSet
 
     public static WordSet LoadAllowedWords(string dataDirectory) =>
         ParseAllowedWords(File.ReadLines(Path.Combine(dataDirectory, AllowedWordsFile)));
+
+    public static WordSet LoadCountryAdjectives(string dataDirectory) =>
+        ParseCountryAdjectives(File.ReadLines(Path.Combine(dataDirectory, CountryAdjectivesFile)));
 
     /// <param name="lines">Lines of "noun,related word". Lines that start with "##" are comments.</param>
     public static WordSet ParseExcludedNouns(IEnumerable<string> lines)
@@ -161,6 +170,11 @@ public sealed class WordSet
 
         return new WordSet(words);
     }
+
+    /// <param name="lines">One word per line, matched as written. Lines that start with "##" are comments.</param>
+    public static WordSet ParseCountryAdjectives(IEnumerable<string> lines) => new(
+        lines.Select(line => line.Trim()).Where(line => line.Length > 0 && !line.StartsWith("##", StringComparison.Ordinal))
+            .ToHashSet(StringComparer.Ordinal));
 
     public bool Contains(string word) => _words.Contains(word);
 }

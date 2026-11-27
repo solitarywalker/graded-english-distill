@@ -11,9 +11,11 @@ public sealed record OutOfRangeWord(string Word, int Index);
 /// <remarks>
 /// Proper nouns, interjections (oh, wow), and nouns are allowed even outside NGSL, except the nouns in the excluded list.
 /// Words in the allowed list are allowed whatever their part of speech. Inflected forms of CEFR-J words are matched by their lemma.
+/// Adjectives of countries and regions are allowed as written (starting with a capital).
 /// </remarks>
 public sealed partial class WordChecker(
-    NgslWordList ngsl, CefrjWordList learnerWords, WordSet excludedNouns, WordSet allowedWords, IPartOfSpeechTagger tagger)
+    NgslWordList ngsl, CefrjWordList learnerWords, WordSet excludedNouns, WordSet allowedWords, WordSet countryAdjectives,
+    IPartOfSpeechTagger tagger)
 {
     // Abbreviations (e.g., i.e.) and words joined by an apostrophe or hyphen (don't, well-known) count as one word
     [GeneratedRegex(@"[A-Za-z](?:\.[A-Za-z])+\.?|[A-Za-z]+(?:['’\-][A-Za-z]+)*")]
@@ -24,7 +26,7 @@ public sealed partial class WordChecker(
 
     public static WordChecker Load(string dataDirectory, IPartOfSpeechTagger tagger) => new(
         NgslWordList.Load(dataDirectory), CefrjWordList.Load(dataDirectory),
-        WordSet.LoadExcludedNouns(dataDirectory), WordSet.LoadAllowedWords(dataDirectory), tagger);
+        WordSet.LoadExcludedNouns(dataDirectory), WordSet.LoadAllowedWords(dataDirectory), WordSet.LoadCountryAdjectives(dataDirectory), tagger);
 
     /// <summary>Splits a text into words the same way the check does.</summary>
     public static IEnumerable<string> Words(string text) => WordPattern().Matches(text).Select(m => m.Value);
@@ -45,8 +47,9 @@ public sealed partial class WordChecker(
                 continue;
             }
 
-            // Tagging is slow, so it runs only once a word outside the lists turns up
-            tokens ??= tagger.Tag(text);
+            // Tagging is slow, so it runs only once a word outside the lists turns up. Bold marks (**) become spaces first:
+            // on a word (**Kinkaku-ji**) they make the tagger read a proper noun as a symbol. The length stays the same, so positions do not move
+            tokens ??= tagger.Tag(text.Replace("**", "  "));
             if (IsLearnerWordForm(tokens, match) || IsAllowedByPartOfSpeech(text, tokens, match))
             {
                 continue;
@@ -61,8 +64,9 @@ public sealed partial class WordChecker(
     // Extra words also count for the parts of a word (the possessive Neha's)
     private bool IsAllowed(string word, IReadOnlySet<string>? extra) =>
         extra?.Contains(word) == true || allowedWords.Contains(word) || ngsl.Contains(word) || learnerWords.Contains(word)
+        || countryAdjectives.Contains(word)
         || word.Split(PartSeparators, StringSplitOptions.RemoveEmptyEntries)
-            .All(part => extra?.Contains(part) == true || ngsl.Contains(part) || learnerWords.Contains(part));
+            .All(part => extra?.Contains(part) == true || ngsl.Contains(part) || learnerWords.Contains(part) || countryAdjectives.Contains(part));
 
     // Whether the lemmas of the tokens over the word (scary for scarier) are all CEFR-J or NGSL words, with at least one CEFR-J word
     private bool IsLearnerWordForm(IReadOnlyList<TaggedToken> tokens, Match match)

@@ -17,8 +17,10 @@ internal static class TestData
 
     public static readonly CefrjWordList NoLearnerWords = CefrjWordList.Parse(["headword,pos,CEFR"], CefrjWordList.DefaultLevels);
 
+    public static readonly WordSet CountryAdjectives = WordSet.ParseCountryAdjectives(["## comment", "Polish", "Kenyan"]);
+
     public static WordChecker Checker(IPartOfSpeechTagger? tagger = null, CefrjWordList? learnerWords = null) =>
-        new(Ngsl, learnerWords ?? NoLearnerWords, ExcludedNouns, AllowedWords, tagger ?? new FakeTagger());
+        new(Ngsl, learnerWords ?? NoLearnerWords, ExcludedNouns, AllowedWords, CountryAdjectives, tagger ?? new FakeTagger());
 
     private static string FindDataDirectory()
     {
@@ -44,13 +46,22 @@ internal sealed class FakeTagger(
     Dictionary<string, string>? lemmas = null,
     string[]? interjections = null) : IPartOfSpeechTagger
 {
+    public string? LastText { get; private set; }
+
     public IReadOnlyList<TaggedToken> Tag(string text) =>
     [
+        .. Record(text),
         .. Find(text, nouns ?? [], PartOfSpeech.Noun, word => word),
         .. Find(text, properNouns ?? [], PartOfSpeech.ProperNoun, word => word),
         .. Find(text, interjections ?? [], PartOfSpeech.Interjection, word => word),
         .. Find(text, [.. (lemmas ?? []).Keys], PartOfSpeech.Noun, word => lemmas![word]),
     ];
+
+    private IEnumerable<TaggedToken> Record(string text)
+    {
+        LastText = text;
+        return [];
+    }
 
     private static IEnumerable<TaggedToken> Find(string text, string[] words, PartOfSpeech partOfSpeech, Func<string, string> lemmaOf)
     {

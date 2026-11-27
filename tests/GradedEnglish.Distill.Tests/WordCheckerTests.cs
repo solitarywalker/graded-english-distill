@@ -130,6 +130,34 @@ public class WordCheckerTests
     }
 
     [Fact]
+    public void Check_AcceptsCountryAdjectivesOnlyCapitalized()
+    {
+        var checker = TestData.Checker();
+
+        Assert.Empty(checker.Check("I like Polish and Kenyan food."));
+        Assert.Equal(["polish"], Words(checker.Check("Please polish it.")));
+    }
+
+    [Fact]
+    public void Check_TagsTextWithoutBoldMarks()
+    {
+        var tagger = new FakeTagger(properNouns: ["Kinkaku-ji"]);
+
+        Assert.Empty(TestData.Checker(tagger).Check("Visit **Kinkaku-ji** today."));
+        Assert.DoesNotContain("**", tagger.LastText);
+    }
+
+    [Fact]
+    public void Load_ReadsCountryAdjectives()
+    {
+        var countries = WordSet.LoadCountryAdjectives(TestData.Directory);
+
+        Assert.True(countries.Contains("Chinese"));
+        Assert.True(countries.Contains("English"));
+        Assert.False(countries.Contains("chinese"));
+    }
+
+    [Fact]
     public void Load_ReadsCefrjWordsUpToB1()
     {
         var words = CefrjWordList.Load(TestData.Directory);

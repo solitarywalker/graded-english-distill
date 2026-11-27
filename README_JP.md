@@ -29,9 +29,11 @@
 - NGSL 1.2 の見出し語と、載っている活用形
 - CEFR-J の A1〜B1 の語。活用形は原形で照らし合わせる
 - 名詞・固有名詞・間投詞。ただし `excluded_nouns.csv` の名詞（難しい動詞・形容詞・副詞と関連した名詞）は除く
+- `country_adjectives.txt` の国・地域の形容詞（Chinese・Kenyan・English など）。大文字で始まる形のまま照らし合わせる
 - `allowed_words.txt` の語（品詞の推定の誤りを直すもの）
 
-品詞と原形は [Catalyst](https://github.com/curiosity-ai/catalyst) で推定する。
+品詞と原形は [Catalyst](https://github.com/curiosity-ai/catalyst) で推定する。太字の `**` は推定の前に空白にし、Catalyst が「その他」（X）とした語は、
+大文字で始まれば固有名詞とみなす。Catalyst は、太字や箇条書きの頭の名前を読み誤るためである。
 
 ## 学習
 
@@ -99,6 +101,8 @@ dotnet test
 - NGSL 1.2（Browne, C., Culligan, B., & Phillips, J.）：CC BY-SA 4.0。
 - The CEFR-J Wordlist Version 1.5（東京外国語大学 投野由紀夫 編）：独自の条件。tell_vocabulary の README を参照。
 - `excluded_nouns.csv` と `allowed_words.txt`：CC BY-SA 4.0。
+- `country_adjectives.txt`：CC BY-SA 4.0。英語版 Wikipedia の記事「List of adjectival and demonymic forms for countries and nations」
+  （版 1384750644、Wikipedia の寄稿者）の表から作ったもの。
 - Catalyst とその英語モデル：MIT ライセンス。
 
 ## AI が生成したコード

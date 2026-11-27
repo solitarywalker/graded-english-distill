@@ -30,9 +30,12 @@ The word check (`WordChecker`) allows:
 - NGSL 1.2 headwords and their listed forms,
 - CEFR-J A1 to B1 words, with inflected forms matched by their lemma,
 - nouns, proper nouns, and interjections, except the nouns in `excluded_nouns.csv` (nouns related to harder verbs, adjectives, or adverbs),
+- adjectives of countries and regions in `country_adjectives.txt` (Chinese, Kenyan, English), as written with a capital,
 - the words in `allowed_words.txt` (fixes for wrong guesses by the part-of-speech tagger).
 
-Parts of speech and lemmas come from [Catalyst](https://github.com/curiosity-ai/catalyst).
+Parts of speech and lemmas come from [Catalyst](https://github.com/curiosity-ai/catalyst). Bold marks (`**`) are turned into spaces
+before tagging, and a word Catalyst tags as "other" (X) is taken as a proper noun when it starts with a capital, because Catalyst misreads
+names in bold or at the start of a list item.
 
 ## Training
 
@@ -103,6 +106,8 @@ The vocabulary data is not in this repository. `fetch-vocabulary.sh` downloads i
 - The CEFR-J Wordlist Version 1.5 (compiled by Yukio Tono, Tokyo University of Foreign Studies): under its own terms.
   See the README of tell_vocabulary.
 - `excluded_nouns.csv` and `allowed_words.txt`: CC BY-SA 4.0.
+- `country_adjectives.txt`: CC BY-SA 4.0, made from the table of the English Wikipedia article
+  "List of adjectival and demonymic forms for countries and nations" (revision 1384750644, by Wikipedia contributors).
 - Catalyst and its English model: MIT License.
 
 ## AI-generated code
