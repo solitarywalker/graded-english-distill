@@ -9,9 +9,9 @@ The words it may use are NGSL 1.2, the CEFR-J Wordlist up to B1, and nouns.
 
 Two LLMs talk through [llama.cpp](https://github.com/ggml-org/llama.cpp)'s `llama-server`.
 
-- **The learner** speaks first, bringing up a topic from `prompts/topics.txt`, and then replies to the teacher in one or two short sentences.
-  It follows `prompts/learner.txt` (an adult in Japan who knows only easy words). Each message replies to the teacher (8 in 10),
-  asks to talk about something else (1 in 10), or starts on something from its own day (1 in 10).
+- **The learner** speaks first, bringing up a topic from `prompts/topics-train.txt`, and then replies to the teacher in one or two short sentences.
+  It follows `prompts/learner.txt` (an adult learning English who knows only easy words). Its country, life, and relation to the teacher
+  are not set, so that the conversations fit any user.
 - **The teacher** replies with `prompts/teacher.txt` as its system prompt. The prompt asks only for simple English and short sentences.
   Everything else (reply length, format, persona) is left to the model, so only the vocabulary changes.
 
@@ -44,6 +44,34 @@ names in bold or at the start of a list item.
 The system prompt is used only to make the conversations. Training uses the conversation alone: the earlier messages as input,
 and each teacher reply as the answer. A model trained that way speaks within the range without being told to,
 including when users give it their own system prompt.
+
+`training/` holds the steps. They train Gemma 4 E4B with LoRA on a 16 GB GPU and convert it to `.litertlm` for LiteRT-LM.
+
+```sh
+cd training
+./setup.sh                                  # the conversion venv (work/venv); on NixOS, also the FHS environment
+./setup-train.sh                            # the training venv (work/train-venv)
+./fetch.sh <the official gemma-4-E4B-it.litertlm>  # the original weights and the metadata of the official model
+./train.sh stage1 ../out                    # work/hf-stage1: prepare.py, train.py (LoRA), merge.py
+./convert.sh work/hf-stage1 work/out-stage1 # work/out-stage1/model.litertlm (about 15 minutes, needs swap)
+```
+
+- `prepare.py` turns each conversation into one line of messages with no system prompt. It cuts the conversation before
+  the first reply that still has words outside the range (`remainingWords`).
+- `train.py` loads E4B in 4 bits with Unsloth and trains only the replies. `merge.py` merges the LoRA into the unquantized weights.
+- `convert.sh` exports the weights unquantized, quantizes them with `gemma4_mixed48_hr` of ai-edge-quantizer (4-bit channelwise
+  with Hadamard rotation, 8 bits for the per-layer embeddings), and sets the activations to fp16 as in the official model.
+
+## Topics
+
+| File | Topics | Use |
+| --- | --- | --- |
+| `prompts/topics-train.txt` | 300: 20 for each of the 14 themes of the Threshold Level listed in CEFR (section 4.2), and 20 for the occupational domain | Training |
+| `prompts/topics-cefr-heldout.txt` | 30: 2 more for each of the same 15 groups | Measuring the trained model on new topics inside the CEFR themes |
+| `prompts/topics-ddc.txt` | 30: 3 for each of the ten main classes of the Dewey Decimal Classification | Measuring it on topics outside the CEFR themes |
+
+Training uses only the CEFR themes, and the two held-out sets show whether the model keeps to easy words on topics it has not seen,
+inside and outside those themes. However wide the training topics are, many topics fall outside them.
 
 ## Requirements
 
@@ -87,7 +115,7 @@ dotnet run --project src/GradedEnglish.Distill -- --teacher-url http://127.0.0.1
 
 Each `<seed>.json` holds the seed, the topic, the teacher's system prompt, and the messages. A teacher message also has
 `rejectedWords` (the words that made it go back, over all starts), `remainingWords`, `seconds`, and `attempts` (how many times it was started). A learner message has `kind`
-(`topic`, `answer`, `dont-know`, `change`, or `own-topic`).
+(`topic` for the first message, `reply` after that).
 
 ## Tests
 

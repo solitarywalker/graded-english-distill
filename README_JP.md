@@ -9,9 +9,9 @@
 
 [llama.cpp](https://github.com/ggml-org/llama.cpp) の `llama-server` で、2つの LLM に話させる。
 
-- **学習者の役**が先に話し、`prompts/topics.txt` の話題を持ち出す。そのあとは先生の発言に1〜2文の短い文で返す。
-  `prompts/learner.txt`（易しい語しか知らない、日本に住む大人）に従う。発言ごとに、先生に返す（8割）、ほかの話をしたいと言う（1割）、
-  自分の1日の話を始める（1割）のどれかになる。
+- **学習者の役**が先に話し、`prompts/topics-train.txt` の話題を持ち出す。そのあとは先生の発言に1〜2文の短い文で返す。
+  `prompts/learner.txt`（英語を学んでいて、易しい語しか知らない大人）に従う。国・暮らし・先生との関係は決めない。
+  どの使う人にも合う会話にするためである。
 - **先生**は `prompts/teacher.txt` をシステムプロンプトにして返す。頼むのは易しい英語と短い文だけで、
   返答の長さ・書き方・人柄などはモデルに任せる。変えるのは語彙だけにするためである。
 
@@ -41,6 +41,33 @@
 
 システムプロンプトは会話を作るときだけに使う。学習には会話だけを使い、それまでの発言を入力に、先生の返答を答えにする。
 こうして学習したモデルは、頼まれなくても範囲の中で話す。使う人が自分のシステムプロンプトを入れたときも同じである。
+
+手順は `training/` にある。16 GB の GPU で Gemma 4 E4B を LoRA で学習させ、LiteRT-LM の `.litertlm` に変換する。
+
+```sh
+cd training
+./setup.sh                                  # 変換の venv（work/venv）。NixOS なら FHS 環境も建てる
+./setup-train.sh                            # 学習の venv（work/train-venv）
+./fetch.sh <公式の gemma-4-E4B-it.litertlm>  # 元の重みと、公式のモデルのメタデータ
+./train.sh stage1 ../out                    # work/hf-stage1：prepare.py、train.py（LoRA）、merge.py
+./convert.sh work/hf-stage1 work/out-stage1 # work/out-stage1/model.litertlm（約15分、スワップが要る）
+```
+
+- `prepare.py` は、会話ごとに、システムプロンプトのない1行の messages にする。範囲外の語が残った最初の返答（`remainingWords`）の手前で会話を打ち切る。
+- `train.py` は、Unsloth で E4B を4ビットで読み込み、返答だけを学習させる。`merge.py` は、LoRA を量子化していない重みに混ぜる。
+- `convert.sh` は、重みを量子化せずに書き出し、ai-edge-quantizer の `gemma4_mixed48_hr`（Hadamard 回転を使う4ビットの channelwise、
+  層ごとの埋め込みは8ビット）で量子化し、公式のモデルと同じく活性を fp16 にする。
+
+## 話題
+
+| ファイル | 話題 | 使い道 |
+| --- | --- | --- |
+| `prompts/topics-train.txt` | 300。CEFR（4.2節）が載せる Threshold Level の14のテーマと、職業の領域に、20ずつ | 学習 |
+| `prompts/topics-cefr-heldout.txt` | 30。同じ15分類から、さらに2つずつ | 学習したモデルを、CEFR のテーマの中の新しい話題で測る |
+| `prompts/topics-ddc.txt` | 30。デューイ十進分類法の上位10分類から3つずつ | CEFR のテーマの外の話題で測る |
+
+学習には CEFR のテーマだけを使い、取っておいた2つの組で、見たことのない話題でも易しい語で話せるかを、テーマの中と外に分けて見る。
+どれだけ広く学習しても、こぼれる話題は多いためである。
 
 ## 必要なもの
 
@@ -84,7 +111,7 @@ dotnet run --project src/GradedEnglish.Distill -- --teacher-url http://127.0.0.1
 
 `<種>.json` には、種、話題、先生のシステムプロンプト、発言が入る。先生の発言には、`rejectedWords`（戻すもとになった語）、
 `remainingWords`、`seconds`、`attempts`（最初から作った回数）も入る。`rejectedWords` はすべての回の分である。
-学習者の発言には `kind`（`topic`・`answer`・`dont-know`・`change`・`own-topic`）が入る。
+学習者の発言には `kind`（最初の発言は `topic`、そのあとは `reply`）が入る。
 
 ## テスト
 

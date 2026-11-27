@@ -1,0 +1,52 @@
+# Topics to measure the trained model on, never used for training (B): outside the CEFR themes, 3 for each of the
+# ten main classes of the Dewey Decimal Classification. Anything after "#" is a comment.
+
+# 000 Computer science, information and general works
+how a search engine decides which pages to show
+why computers need to be updated so often
+how an encyclopedia is written and checked
+
+# 100 Philosophy and psychology
+why people believe things that are not true
+whether it is ever right to tell a lie
+how memories can change over time
+
+# 200 Religion
+why many religions have special days of rest
+the stories that religions tell about how the world began
+how old temples and churches were built
+
+# 300 Social sciences
+why prices go up over the years
+how a country decides who can vote
+why some cities grow and others become empty
+
+# 400 Language
+how new words come into a language
+why some languages have many words for snow or rice
+how sign languages work
+
+# 500 Natural sciences
+why the moon changes its shape in the sky
+how volcanoes are formed
+why some animals sleep through the winter
+
+# 600 Technology and applied sciences
+how vaccines help the body fight illness
+how an airplane stays in the air
+how electric cars store energy
+
+# 700 Arts and recreation
+how painting changed when cameras were invented
+why some music makes people feel sad
+how the rules of a sport were first made
+
+# 800 Literature
+the story of a novel you read and its ending
+why old fairy tales are often dark
+a poem you remember and what it means to you
+
+# 900 History and geography
+how people lived before electricity
+why maps of the world look different from each other
+an empire in history that fell and why

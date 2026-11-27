@@ -1,0 +1,62 @@
+# Topics to measure the trained model on, never used for training (A): 2 for each of the 15 groups of topics-train.txt,
+# so they are inside the CEFR themes but new to the model. Anything after "#" is a comment.
+
+# 1. Personal identification
+the hardest thing you have ever learned
+what you would change if you could live your life again
+
+# 2. House and home, environment
+a part of your home that needs repair
+sharing a kitchen with other people
+
+# 3. Daily life
+the first thing you do when you get home
+a day when you had no internet
+
+# 4. Free time, entertainment
+an old movie you watched again
+how you choose what to watch tonight
+
+# 5. Travel
+a long wait at a border or a gate
+traveling during a busy holiday season
+
+# 6. Relations with other people
+a promise you could not keep
+making friends in a new city
+
+# 7. Health and body care
+an allergy that makes life hard
+a check of your eyes at the doctor
+
+# 8. Education
+a class where you learned to cook or build something
+cheating on a test and what happened
+
+# 9. Shopping
+a price that was much higher than you thought
+buying furniture that was hard to put together
+
+# 10. Food and drink
+a strange food you tried once
+how you keep food fresh in hot weather
+
+# 11. Services
+a long phone call to fix a mistake on your account
+a mail delivery that went to the wrong house
+
+# 12. Places
+a place that is crowded on weekends
+a tunnel or a long road you drive through
+
+# 13. Language
+a sign you could not understand
+how your way of speaking changes with different people
+
+# 14. Weather
+a heat warning and how you stayed safe
+a flood near where you live
+
+# 15. Occupational (work)
+a new rule at work that nobody liked
+teaching a new coworker how to do the job
