@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/GradedEnglish.Distill/GradedEnglish.Distill.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/GradedEnglish.Distill.Tests/GradedEnglish.Distill.Tests.csproj" />
+  </Folder>
+</Solution>
