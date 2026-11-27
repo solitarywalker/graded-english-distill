@@ -43,15 +43,31 @@ public class RewindingGeneratorTests
     }
 
     [Fact]
-    public async Task Generate_KeepsTheWordTheThirdTimeAndReportsIt()
+    public async Task Generate_StartsAgainTheThirdTime()
     {
-        var completion = new ScriptedCompletion("We had a gorgeous day.", " gorgeous day.", "We had a gorgeous day.", " and fun.");
+        var completion = new ScriptedCompletion("We had a gorgeous day.", " gorgeous day.", "We had a gorgeous day.", "It was a nice day.");
+
+        var reply = await new RewindingGenerator(completion, TestData.Checker()).GenerateAsync(Prompt, NoExtraWords, new Random(1));
+
+        Assert.Equal("It was a nice day.", reply.Text);
+        Assert.Equal(["gorgeous", "gorgeous", "gorgeous"], reply.RejectedWords);
+        Assert.Empty(reply.RemainingWords);
+        Assert.Equal(2, reply.Attempts);
+        Assert.Equal(Prompt, completion.Prompts[3]);
+    }
+
+    [Fact]
+    public async Task Generate_KeepsTheWordAfterTheLastStartAndReportsIt()
+    {
+        string[] failures = ["We had a gorgeous day.", " gorgeous day.", "We had a gorgeous day."];
+        var completion = new ScriptedCompletion([.. failures, .. failures, .. failures, " and fun."]);
 
         var reply = await new RewindingGenerator(completion, TestData.Checker()).GenerateAsync(Prompt, NoExtraWords, new Random(1));
 
         Assert.Equal("We had a gorgeous and fun.", reply.Text);
-        Assert.Equal(["gorgeous", "gorgeous", "gorgeous"], reply.RejectedWords);
+        Assert.Equal(9, reply.RejectedWords.Count);
         Assert.Equal(["gorgeous"], reply.RemainingWords);
+        Assert.Equal(RewindingGenerator.MaxAttempts, reply.Attempts);
     }
 
     [Fact]

@@ -7,3 +7,6 @@ obj/
 
 # Generated conversations
 /out/
+
+# Measurements of models
+/measure/

@@ -1,0 +1,333 @@
+# Topics for the training conversations: 20 for each of the 14 themes of the Threshold Level that CEFR lists (section 4.2),
+# and 20 for the occupational domain of CEFR. One topic per line. The learner brings it up in the first message.
+# Anything after "#" is a comment. Topics name no country, place, or person.
+
+# 1. Personal identification
+where you grew up and what it was like
+how you got your name and what it means
+your age and how you feel about getting older
+your family members and what they do
+what kind of person you think you are
+the things you are good at and bad at
+your birthday and how you usually spend it
+how your friends would describe you
+a habit you want to change about yourself
+your dreams for the next five years
+something about you that people often get wrong
+the language you speak at home
+a skill you learned as a child
+how you have changed since you were a teenager
+your favorite color and why you like it
+what you do when you feel stressed
+a choice in your life that you are proud of
+the kind of music that says something about you
+filling in a form about yourself at a new office
+how you introduce yourself to new people
+
+# 2. House and home, environment
+a problem with a noisy neighbor
+moving to a smaller apartment
+the room you like best in your home
+cleaning the house on the weekend
+a broken washing machine at home
+choosing furniture for a new room
+living alone compared with living with family
+plants you keep at home and how you look after them
+saving electricity and water at home
+the view from your window
+sorting trash for recycling
+a leak in the kitchen ceiling
+how your neighborhood has changed
+paying rent and other bills every month
+the noise of building work near your home
+a small garden you would like to have
+looking for a new place to live
+keeping your home warm in winter
+a strange sound in your home at night
+how much space you need to feel comfortable
+
+# 3. Daily life
+what you do in the morning before work or school
+your usual way to get to work
+a day when everything went wrong
+how you plan your week
+your evening routine before bed
+a day off with nothing to do
+waking up late and missing the bus
+how you use your phone during the day
+doing the laundry and ironing
+a small thing that makes your day better
+how much sleep you get and whether it is enough
+waiting in a long line
+a typical lunch break
+keeping a diary or a to-do list
+how your weekends are different from your weekdays
+getting ready for a busy day
+forgetting something important at home
+a daily walk and what you see on it
+a time you were too tired to do anything
+how your daily life changed this year
+
+# 4. Free time, entertainment
+a movie you watched recently
+a hobby you started this year
+a video game you like to play
+going to a concert
+a book you could not stop reading
+a TV series you want to recommend
+playing a sport with friends
+learning to play a musical instrument
+a museum you visited
+drawing or painting in your free time
+watching sports on TV
+a board game you enjoy
+taking photos as a hobby
+a festival you went to
+a podcast you listen to
+how you relax after a long week
+going to the theater to see a play
+collecting things as a hobby
+a funny video you saw online
+trying a new activity you were afraid of
+
+# 5. Travel
+planning a trip with your family
+packing a bag for a long journey
+a delayed flight at the airport
+staying in a cheap hotel
+getting lost in a city you do not know
+a long train ride
+a trip that did not go as planned
+taking a road trip by car
+the best place you have ever visited
+buying a souvenir for a friend
+traveling alone for the first time
+a problem with a hotel booking
+going camping in the mountains
+a beach holiday
+using a map app in a new city
+missing the last train home
+traveling with a small child
+renting a bike to see a town
+a place you want to visit someday
+showing a visitor around your town
+
+# 6. Relations with other people
+making a new friend at work
+an argument with a family member
+helping a neighbor who needed help
+keeping in touch with an old friend
+a misunderstanding with a coworker
+meeting your partner's family for the first time
+a friend who always arrives late
+saying sorry after a mistake
+a surprise party for a friend
+living with a roommate
+a friend who moved far away
+asking someone for a favor
+sharing chores with your family
+giving advice to a younger person
+feeling left out in a group
+a teacher who changed your life
+how you celebrate a friend's success
+dealing with a rude person
+a pet that is part of your family
+what makes a good friend
+
+# 7. Health and body care
+the results of your health check at work
+a cold that will not go away
+starting to go to the gym
+trying to eat healthier food
+a visit to the dentist
+a headache after looking at a screen all day
+not being able to sleep well
+a sports injury
+taking care of your skin in dry weather
+getting a flu shot
+feeling stressed about work
+walking more every day
+a back pain from sitting too long
+going to see a doctor for the first time in years
+drinking enough water during the day
+a hair cut you did not like
+taking medicine on time
+looking after a sick family member
+how you feel after a long run
+a habit that is bad for your health
+
+# 8. Education
+a test you studied hard for
+your favorite subject at school
+learning something new online
+a difficult class you took
+doing homework late at night
+choosing what to study at university
+a group project that was hard to finish
+a teacher you remember well
+going back to school as an adult
+taking notes in class
+a school trip you remember
+studying for a driving test
+reading textbooks compared with watching videos
+a school rule you did not like
+helping a child with homework
+learning a new language
+a speech you gave in front of your class
+the first day at a new school
+getting a bad grade
+what you want to learn next
+
+# 9. Shopping
+buying a new phone
+returning something that was broken
+saving money to buy a new computer
+shopping for clothes for a special day
+comparing prices online
+a sale at a big store
+buying a gift for someone's birthday
+a shop assistant who was very helpful
+paying with a card or with cash
+buying groceries for the week
+a thing you bought and never used
+waiting for a package that was late
+choosing a new pair of shoes
+shopping at a market
+spending too much money by mistake
+buying something secondhand
+a shop that closed in your neighborhood
+looking for a good laptop for work
+the best thing you ever bought
+online shopping compared with going to a store
+
+# 10. Food and drink
+trying a new restaurant near your office
+what you usually eat for breakfast
+cooking dinner for friends
+a dish you cannot eat
+a recipe you want to try
+eating out compared with cooking at home
+your favorite snack
+learning to bake bread
+coffee or tea in the morning
+a food you liked as a child
+a meal that went wrong
+packing lunch for work
+trying food from another culture
+eating less sugar
+a special meal for a holiday
+ordering food for delivery
+a fruit you like in summer
+going to a cafe to study
+a dish your family often makes
+choosing what to eat when you are very hungry
+
+# 11. Services
+opening a bank account
+a problem with your internet connection
+calling customer service about a bill
+sending a package at the post office
+getting your bike repaired
+a problem with your phone plan
+making an appointment at a hair salon
+a plumber coming to fix the sink
+renewing a document at a government office
+using a delivery service
+reporting a lost wallet to the police
+calling a taxi late at night
+having your car checked
+asking a library to find a book
+a problem with an online payment
+a cleaning service for your home
+waiting for a repair person all day
+a gym membership you want to cancel
+getting help from a pharmacy
+a service that was very good
+
+# 12. Places
+a park near your home
+a busy train station
+a quiet place where you like to read
+the town where your grandparents live
+a shopping street you often visit
+a hospital waiting room
+a library you like
+an old building in your town
+a beach you visited
+a mountain you climbed
+a place that changed a lot over the years
+a market in the morning
+a lake or a river near your home
+the office where you work
+a playground you went to as a child
+a bridge you cross every day
+a place that feels a little scary
+a new mall that opened recently
+a small village in the countryside
+a place you go to feel calm
+
+# 13. Language
+learning English as an adult
+a word that is hard for you to say
+watching movies to learn a language
+a funny mistake you made when speaking
+reading the news in English
+writing an email in English
+words that sound the same but mean different things
+practicing speaking with a friend
+how you remember new words
+a phrase you hear a lot but do not understand
+using a translation app
+the difference between speaking and writing
+listening to songs in another language
+how children learn languages
+feeling shy when you speak a new language
+taking an English class at work
+learning the names of foods in English
+explaining your job in English
+reading a short story in simple English
+why you want to get better at English
+
+# 14. Weather
+a big storm in the news
+a very hot summer day
+the first snow of the year
+a rainy weekend at home
+how the weather changes your mood
+checking the weather forecast before going out
+a day with strong wind
+the season you like best
+getting caught in the rain without an umbrella
+a long time with no rain
+a foggy morning
+dressing for cold weather
+a thunderstorm at night
+how the weather was different when you were young
+sunny days compared with cloudy days
+staying cool without air conditioning
+a weather warning on your phone
+planning an outdoor event when it might rain
+a rainbow you saw
+how the weather affects your trip to work
+
+# 15. Occupational (work)
+your first day at a new job
+a problem with a new computer system at your office
+a meeting that went on too long
+asking your boss for a day off
+working from home
+a coworker who helps you a lot
+a deadline you almost missed
+a job interview you remember
+learning a new skill for work
+a mistake you made at work
+how you manage many tasks at once
+writing a report for your team
+a business trip
+changing jobs
+a customer who was hard to deal with
+working late at night
+the best part of your job
+a training day at work
+how your work has changed in recent years
+what you would like to do in the future for work

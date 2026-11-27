@@ -9,9 +9,9 @@ The words it may use are NGSL 1.2, the CEFR-J Wordlist up to B1, and nouns.
 
 Two LLMs talk through [llama.cpp](https://github.com/ggml-org/llama.cpp)'s `llama-server`.
 
-- **The learner** speaks first, bringing up a topic from `prompts/topics.txt`, and then replies to the teacher in one or two short sentences.
-  It follows `prompts/learner.txt` (an adult in Japan who knows only easy words). Each message replies to the teacher (8 in 10),
-  asks to talk about something else (1 in 10), or starts on something from its own day (1 in 10).
+- **The learner** speaks first, bringing up a topic from `prompts/topics-train.txt`, and then replies to the teacher in one or two short sentences.
+  It follows `prompts/learner.txt` (an adult learning English who knows only easy words). Its country, life, and relation to the teacher
+  are not set, so that the conversations fit any user.
 - **The teacher** replies with `prompts/teacher.txt` as its system prompt. The prompt asks only for simple English and short sentences.
   Everything else (reply length, format, persona) is left to the model, so only the vocabulary changes.
 
@@ -20,8 +20,10 @@ writes on from there (`RewindingGenerator`):
 
 1. The first time a clause (the text after the last `. , ? ! : ;`) fails, the reply goes back to just before the word.
 2. The second time, it goes back to the start of the clause.
-3. The third time, the word is kept and the rest of the clause is not checked, so that every reply ends.
-   The kept words are recorded in `remainingWords`, so conversations with them can be left out of training.
+3. The third time, the reply is thrown away and started again with another seed, because a fresh reply often says it another way.
+
+A reply is started at most 3 times. On the last start, the third failure keeps the word instead, and the rest of the clause is not checked,
+so that every reply ends. The kept words are recorded in `remainingWords`, and the conversation is cut before that reply for training.
 
 The words the learner has said are allowed in the teacher's replies, because rewording the learner's own words makes the conversation odd.
 
@@ -42,6 +44,50 @@ names in bold or at the start of a list item.
 The system prompt is used only to make the conversations. Training uses the conversation alone: the earlier messages as input,
 and each teacher reply as the answer. A model trained that way speaks within the range without being told to,
 including when users give it their own system prompt.
+
+`training/` holds the steps. They train Gemma 4 E4B with LoRA on a 16 GB GPU and convert it to `.litertlm` for LiteRT-LM.
+
+```sh
+cd training
+./setup.sh                                  # the conversion venv (work/venv); on NixOS, also the FHS environment
+./setup-train.sh                            # the training venv (work/train-venv)
+./fetch.sh <the official gemma-4-E4B-it.litertlm>  # the original weights and the metadata of the official model
+./train.sh stage1 ../out                    # work/hf-stage1: prepare.py, train.py (LoRA), merge.py
+./convert.sh work/hf-stage1 work/out-stage1 # work/out-stage1/model.litertlm (about 15 minutes, needs swap)
+```
+
+- `prepare.py` turns each conversation into one line of messages with no system prompt. It cuts the conversation before
+  the first reply that still has words outside the range (`remainingWords`).
+- `train.py` loads E4B in 4 bits with Unsloth and trains only the replies. `merge.py` merges the LoRA into the unquantized weights.
+- `convert.sh` exports the weights unquantized, quantizes them with `gemma4_mixed48_hr` of ai-edge-quantizer (4-bit channelwise
+  with Hadamard rotation, 8 bits for the per-layer embeddings), and sets the activations to fp16 as in the official model.
+
+## Topics
+
+| File | Topics | Use |
+| --- | --- | --- |
+| `prompts/topics-train.txt` | 300: 20 for each of the 14 themes of the Threshold Level listed in CEFR (section 4.2), and 20 for the occupational domain | Training |
+| `prompts/topics-cefr-heldout.txt` | 30: 2 more for each of the same 15 groups | Measuring the trained model on new topics inside the CEFR themes |
+| `prompts/topics-ddc.txt` | 30: 3 for each of the ten main classes of the Dewey Decimal Classification | Measuring it on topics outside the CEFR themes |
+
+Training uses only the CEFR themes, and the two held-out sets show whether the model keeps to easy words on topics it has not seen,
+inside and outside those themes. However wide the training topics are, many topics fall outside them.
+
+## Measuring
+
+To measure a model, serve it as the teacher with `llama-server` and add `--measure`: the teacher gets no system prompt,
+its replies are made in one go without going back, and their words outside the range are only counted (`remainingWords`).
+Run it for the original and the trained model on both held-out sets, and compare them with `training/report.py`.
+
+```sh
+dotnet run --project src/GradedEnglish.Distill -- --teacher-url http://127.0.0.1:8090/ --learner-url http://127.0.0.1:8091/ \
+  --measure --topics prompts/topics-ddc.txt --output measure/trained-ddc
+python3 training/report.py measure/original-ddc measure/trained-ddc
+```
+
+`training/gguf.sh` converts Hugging Face weights to a Q4_0 GGUF with `convert_hf_to_gguf.py` of llama.cpp.
+Convert both the original and the trained weights with it, so that they are quantized in the same way
+(the ggml-org GGUF of the original model keeps other tensors in Q8_0).
 
 ## Requirements
 
@@ -84,8 +130,8 @@ dotnet run --project src/GradedEnglish.Distill -- --teacher-url http://127.0.0.1
 | `--data` | `data` | Where `fetch-vocabulary.sh` put the vocabulary data. |
 
 Each `<seed>.json` holds the seed, the topic, the teacher's system prompt, and the messages. A teacher message also has
-`rejectedWords` (the words that made it go back), `remainingWords`, and `seconds`. A learner message has `kind`
-(`topic`, `answer`, `dont-know`, `change`, or `own-topic`).
+`rejectedWords` (the words that made it go back, over all starts), `remainingWords`, `seconds`, and `attempts` (how many times it was started). A learner message has `kind`
+(`topic` for the first message, `reply` after that).
 
 ## Tests
 
