@@ -1,0 +1,7 @@
+# One topic per line. The learner brings it up in the first message of a conversation. Anything after "#" is a comment.
+a news story you saw about a big storm in another country
+how the battery in your phone works and why it gets weak
+planning a trip to Kyoto with your parents
+the results of your health check at work
+saving money to buy a new computer
+a problem with a new computer system at your office

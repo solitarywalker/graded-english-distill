@@ -1,0 +1,9 @@
+bin/
+obj/
+
+# Vocabulary data fetched by fetch-vocabulary.sh
+/data/
+*.part
+
+# Generated conversations
+/out/
