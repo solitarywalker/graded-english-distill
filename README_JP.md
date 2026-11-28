@@ -3,7 +3,7 @@
 [English](README.md)
 
 易しい英語だけで話すチャットのモデルを学習させるための会話を作り、そのモデルの作り方を置くリポジトリである。
-使ってよい語は NGSL 1.2、CEFR-J Wordlist の B1 まで、名詞である。
+使ってよい語は NGSL 1.2、CEFR-J Wordlist の B1 まで、名詞である。語の一覧は [graded-english-vocabulary](https://github.com/solitarywalker/graded-english-vocabulary) にある。
 
 ## 会話の作り方
 
@@ -26,7 +26,7 @@
 
 学習者が言った語は、先生の返答でも許す。学習者自身の言葉を言い換えさせると、会話が不自然になるためである。
 
-語のチェック（`WordChecker`）が許すのは次の語である。
+語のチェック（`WordChecker`）が許すのは次の語である。一覧はどれも graded-english-vocabulary にある。
 
 - NGSL 1.2 の見出し語と、載っている活用形
 - CEFR-J の A1〜B1 の語。活用形は原形で照らし合わせる

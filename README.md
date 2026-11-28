@@ -3,7 +3,7 @@
 [日本語](README_JP.md)
 
 Makes training conversations for a chat model that speaks only graded English, and keeps the recipe for the model.
-The words it may use are NGSL 1.2, the CEFR-J Wordlist up to B1, and nouns.
+The words it may use are NGSL 1.2, the CEFR-J Wordlist up to B1, and nouns. The word lists are in [graded-english-vocabulary](https://github.com/solitarywalker/graded-english-vocabulary).
 
 ## How the conversations are made
 
@@ -27,7 +27,7 @@ so that every reply ends. The kept words are recorded in `remainingWords`, and t
 
 The words the learner has said are allowed in the teacher's replies, because rewording the learner's own words makes the conversation odd.
 
-The word check (`WordChecker`) allows:
+The word check (`WordChecker`) allows the following (all the lists are in graded-english-vocabulary):
 
 - NGSL 1.2 headwords and their listed forms,
 - CEFR-J A1 to B1 words, with inflected forms matched by their lemma,
