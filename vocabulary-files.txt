@@ -1,9 +1,9 @@
 # Vocabulary data the word check reads. fetch-vocabulary.sh downloads these files from base into data/ and checks their SHA-256.
-base https://raw.githubusercontent.com/solitarywalker/graded-english-vocabulary/v2
+base https://raw.githubusercontent.com/solitarywalker/graded-english-vocabulary/v3
 d814f2a0a3c61479a2c5ad037661719a0cc6e7dbcde31f181b54f12d0f1e11a4  ngsl/NGSL_12_lemmatized_for_research.csv
 b54e297244988237457e04f823aa8dca68e3d646938dc76d383e099f04cb7666  ngsl/NGSL_12_lemmatized_for_teaching.csv
 7bb4c76cbe43ae87240be4ac7ada370b9e1a0d9d631d8c4430138646965d03f6  ngsl/SUP_lemmatized.csv
 b0dd3c635f1c9a4fdf1490c7e5b7c48e8bbe55b652ad0c9860a95f98e10ae498  cefrj/cefrj-vocabulary-profile-1.5.csv
 e398b883c894bf8bdc5e47d61de307afb2cc794f0a54e6ac1ac7112dc70bfe9f  generated/excluded_nouns.csv
-2a31d3a872ecdd4e7b6a2ab080685438fa57c4690ab440a8fc2edf9ff6cec679  vocabulary/allowed_words.txt
-e488fdb5842dfc41be7e26f25160a265759364f63c23338b852cc55fb65f76cb  generated/country_adjectives.txt
+466bbb3fffe229f6de8d236f688f931889b1a555fc6f38f823be0b39f0117ec9  vocabulary/allowed_words.txt
+b221b6956dc188d812049f4e5f23d91800293a8e7306808a2f84df6918e38cdb  generated/country_adjectives.txt
