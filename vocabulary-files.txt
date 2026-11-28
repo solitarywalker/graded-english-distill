@@ -1,5 +1,5 @@
 # Vocabulary data the word check reads. fetch-vocabulary.sh downloads these files from base into data/ and checks their SHA-256.
-base https://raw.githubusercontent.com/solitarywalker/tell_vocabulary/v14
+base https://raw.githubusercontent.com/solitarywalker/graded-english-vocabulary/v1
 d814f2a0a3c61479a2c5ad037661719a0cc6e7dbcde31f181b54f12d0f1e11a4  ngsl/NGSL_12_lemmatized_for_research.csv
 b54e297244988237457e04f823aa8dca68e3d646938dc76d383e099f04cb7666  ngsl/NGSL_12_lemmatized_for_teaching.csv
 7bb4c76cbe43ae87240be4ac7ada370b9e1a0d9d631d8c4430138646965d03f6  ngsl/SUP_lemmatized.csv
