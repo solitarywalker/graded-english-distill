@@ -146,11 +146,12 @@ The tests read the vocabulary data, so run `./fetch-vocabulary.sh` first.
 The code is under the MIT License (`LICENSE`).
 
 The vocabulary data is not in this repository. `fetch-vocabulary.sh` downloads it from a tagged version of
-[tell_vocabulary](https://github.com/solitarywalker/tell_vocabulary).
+[graded-english-vocabulary](https://github.com/solitarywalker/graded-english-vocabulary).
+That repository also has the program and the sources that make `excluded_nouns.csv` and `country_adjectives.txt`.
 
 - NGSL 1.2 (Browne, C., Culligan, B., & Phillips, J.): CC BY-SA 4.0.
 - The CEFR-J Wordlist Version 1.5 (compiled by Yukio Tono, Tokyo University of Foreign Studies): under its own terms.
-  See the README of tell_vocabulary.
+  See the README of graded-english-vocabulary.
 - `excluded_nouns.csv` and `allowed_words.txt`: CC BY-SA 4.0.
 - `country_adjectives.txt`: CC BY-SA 4.0, made from the table of the English Wikipedia article
   "List of adjectival and demonymic forms for countries and nations" (revision 1384750644, by Wikipedia contributors).
