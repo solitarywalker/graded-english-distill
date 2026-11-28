@@ -142,6 +142,7 @@ dotnet test
 
 語彙データはこのリポジトリに入れていない。`fetch-vocabulary.sh` が、
 [graded-english-vocabulary](https://github.com/solitarywalker/graded-english-vocabulary) のタグを付けた版から取得する。
+`excluded_nouns.csv` と `country_adjectives.txt` を作るプログラムと元データも、そのリポジトリにある。
 
 - NGSL 1.2（Browne, C., Culligan, B., & Phillips, J.）：CC BY-SA 4.0。
 - The CEFR-J Wordlist Version 1.5（東京外国語大学 投野由紀夫 編）：独自の条件。graded-english-vocabulary の README を参照。

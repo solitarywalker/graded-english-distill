@@ -147,6 +147,7 @@ The code is under the MIT License (`LICENSE`).
 
 The vocabulary data is not in this repository. `fetch-vocabulary.sh` downloads it from a tagged version of
 [graded-english-vocabulary](https://github.com/solitarywalker/graded-english-vocabulary).
+That repository also has the program and the sources that make `excluded_nouns.csv` and `country_adjectives.txt`.
 
 - NGSL 1.2 (Browne, C., Culligan, B., & Phillips, J.): CC BY-SA 4.0.
 - The CEFR-J Wordlist Version 1.5 (compiled by Yukio Tono, Tokyo University of Foreign Studies): under its own terms.
